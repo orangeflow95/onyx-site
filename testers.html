@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the beta · Onyx</title>
+<meta name="description" content="Sign up to try Onyx on TestFlight before it's in the App Store.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img class="mark" src="img/icon-96.png" width="28" height="28" alt="">Onyx</a>
+  <nav><a href="testers.html" aria-current="page">Beta</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <span class="tag">TestFlight beta</span>
+  <h1>Try Onyx before it's out.</h1>
+  <p class="lead">Onyx is in beta on Apple's TestFlight. Sign up and you can use it on your iPhone now, help find what's broken, and tell us what's missing.</p>
+  <ol class="steps">
+    <li><strong>Sign up below.</strong> We read every sign-up and invite testers in small groups.</li>
+    <li><strong>Apple emails you an invite.</strong> Open it on your iPhone, install TestFlight if you haven't, and then Onyx.</li>
+    <li><strong>Listen like you always do.</strong> Save clips, read transcripts, send notes to your notes app.</li>
+    <li><strong>Tell us how it went.</strong> Take a screenshot in Onyx to send feedback through TestFlight, or email us.</li>
+  </ol>
+  <p>You'll need an iPhone with iOS 18 or later. Clip titles and summaries need an iPhone with Apple Intelligence turned on;
+  everything else works on any of them. Beta builds stop working after 90 days, and TestFlight offers the next one as it comes out.</p>
+
+  <div class="card" id="signup">
+    <form id="signup-form" novalidate>
+      <h3 style="margin-top:0">Sign up</h3>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+      <p class="hint">Use the email of your Apple Account if you can. It's where Apple sends the TestFlight invite.</p>
+
+      <label for="name">Name <span class="opt">(optional)</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="80">
+
+      <label for="iphone">Your iPhone <span class="opt">(optional)</span></label>
+      <input id="iphone" name="iphone" type="text" list="iphone-list" maxlength="60" placeholder="e.g. iPhone 16 Pro" autocomplete="off">
+      <datalist id="iphone-list">
+        <option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone Air</option><option>iPhone 17</option>
+        <option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16 Plus</option><option>iPhone 16</option><option>iPhone 16e</option>
+        <option>iPhone 15 Pro Max</option><option>iPhone 15 Pro</option><option>iPhone 15</option><option>iPhone 14</option><option>iPhone 13</option>
+      </datalist>
+
+      <label for="note">How do you listen now? <span class="opt">(optional)</span></label>
+      <textarea id="note" name="note" maxlength="1000" placeholder="The podcast app you use, the shows you like, what you'd want from a clip…"></textarea>
+
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+      <label class="check"><input id="agree" type="checkbox" required>
+        <span>I've read the <a href="privacy.html#beta">privacy policy</a>, and I'm happy for Onyx to keep my email and give it to Apple to send my TestFlight invite.</span></label>
+
+      <button class="primary" type="submit" id="send">Sign up</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <span>Onyx</span>
+  <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="signup.js" defer></script>
+</body>
+</html>

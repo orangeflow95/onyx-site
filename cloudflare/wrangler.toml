@@ -1,0 +1,16 @@
+# Onyx's website and beta sign-up on Cloudflare Pages: https://onyxpodcast.pages.dev
+# scripts/deploy.sh copies the site (the repo's top folder) into dist/ and deploys it with functions/.
+# Secrets (set by deploy.sh, kept in the gitignored .prod.vars, never in this file):
+#   ADMIN_TOKEN  what scripts/admin.ts sends
+#   IP_SALT      scrambles IP addresses for the one-day rate limit
+name = "onyxpodcast"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Pages that may post the sign-up form from another origin (the GitHub Pages copy of the site).
+SITE_ORIGINS = "https://orangeflow95.github.io"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "3be214415209416e8fdf883c8dfbff7a"
