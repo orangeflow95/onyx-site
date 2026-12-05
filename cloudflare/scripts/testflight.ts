@@ -4,7 +4,8 @@
  *
  * Reads the Onyx app's Config/AppStoreConnect.env (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH), the same key
  * its scripts/testflight.sh uses. Set ONYX_ASC_ENV to point somewhere else (default: ../../../onyx/Config/AppStoreConnect.env,
- * the onyx folder next to this repo). ONYX_TESTFLIGHT_GROUP picks the group (default "Beta 1", the external one).
+ * the onyx folder next to this repo). ONYX_TESTFLIGHT_GROUP picks the group (default "Testers", the external beta group since 2026-12-05;
+ * "Beta 1" holds the first few testers). ONYX_TESTFLIGHT_LIMIT caps the group (default 100).
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -55,7 +56,7 @@ function fail(what: string, r: { status: number; data: any }): never {
 }
 
 /** Onyx's App Store Connect app and its TestFlight group. */
-export async function group(name = process.env.ONYX_TESTFLIGHT_GROUP || "Beta 1") {
+export async function group(name = process.env.ONYX_TESTFLIGHT_GROUP || "Testers") {
   const apps = await api("GET", "/apps?limit=200&fields[apps]=bundleId,name");
   if (apps.status !== 200) fail("listing apps", apps);
   const app = apps.data.data.find((a: any) => a.attributes.bundleId.endsWith(BUNDLE_ID_SUFFIX));
@@ -73,6 +74,12 @@ export async function group(name = process.env.ONYX_TESTFLIGHT_GROUP || "Beta 1"
  */
 export async function invite(email: string, name?: string): Promise<string> {
   const g = await group();
+  const limit = Number(process.env.ONYX_TESTFLIGHT_LIMIT || 100);
+  const members = await api("GET", `/betaGroups/${g.id}/betaTesters?limit=200&fields[betaTesters]=email`);
+  if (members.status !== 200) fail("counting the group's testers", members);
+  const emails = members.data.data.map((x: any) => String(x.attributes?.email ?? "").toLowerCase());
+  if (emails.includes(email.toLowerCase())) return `already in TestFlight group "${g.name}"`;
+  if (emails.length >= limit) throw new Error(`TestFlight group "${g.name}" is full (${emails.length} of ${limit}); raise ONYX_TESTFLIGHT_LIMIT to add more`);
   const [firstName, ...rest] = (name ?? "").trim().split(/\s+/);
   const created = await api("POST", "/betaTesters", {
     data: {

@@ -35,7 +35,7 @@ Needs `npx wrangler login`. `.prod.vars` (gitignored) holds `ADMIN_TOKEN` and `I
 ```
 cd cloudflare
 npm run admin -- signups              # who's waiting
-npm run admin -- invite <u_id|email>  # adds them to TestFlight group "Beta 1"; Apple emails the invite
+npm run admin -- invite <u_id|email>  # adds them to TestFlight group "Testers" (up to 100); Apple emails the invite
 npm run admin -- decline <u_id|email>
 npm run admin -- forget <u_id|email>  # deletes the sign-up and takes them off TestFlight
 npm run admin -- testflight-status    # builds testers can install
