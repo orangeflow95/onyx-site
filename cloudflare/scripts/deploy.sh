@@ -1,5 +1,5 @@
 #!/bin/bash
-# Puts Onyx's website and beta sign-up live on Cloudflare Pages: https://onyxpodcast.pages.dev
+# Puts Onyx's website and beta sign-up live on Cloudflare Pages: https://onyxpod.app
 # Safe to run again: it creates only what's missing, then deploys.
 # Sign-in: npx wrangler login (opens the browser on this Mac).
 set -euo pipefail
@@ -34,4 +34,4 @@ rsync -a --exclude cloudflare --exclude '.*' --exclude README.md --exclude CLAUD
 $W pages deploy dist --project-name $PROJECT --branch main --commit-dirty=true
 
 echo
-echo "Live at https://$PROJECT.pages.dev"
+echo "Live at https://onyxpod.app (and https://$PROJECT.pages.dev)"

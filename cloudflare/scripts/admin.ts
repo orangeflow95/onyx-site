@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import * as testflight from "./testflight.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const base = (process.env.ONYX_SITE_URL || "https://onyxpodcast.pages.dev").replace(/\/$/, "");
+const base = (process.env.ONYX_SITE_URL || "https://onyxpod.app").replace(/\/$/, "");
 const vars = join(here, "../.prod.vars");
 const token = process.env.ONYX_ADMIN_TOKEN
   || (existsSync(vars) ? readFileSync(vars, "utf8").match(/^ADMIN_TOKEN=(.+)$/m)?.[1]?.trim() : undefined);

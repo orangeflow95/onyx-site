@@ -2,7 +2,7 @@
 
 The website for Onyx, the podcast player built around clips.
 
-- **Live:** https://onyxpodcast.pages.dev (Cloudflare Pages: the pages plus the beta sign-up).
+- **Live:** https://onyxpod.app (Cloudflare Pages project `onyxpodcast`, also at https://onyxpodcast.pages.dev: the pages plus the beta sign-up). Domain attached 2026-12-06.
 - **Also:** https://orangeflow95.github.io/onyx-site/ (GitHub Pages, from this repo's top folder). App Store Connect's
   privacy, support and marketing links point here, so `privacy.html` and `support.html` keep these names. The sign-up
   form on this copy posts to the Cloudflare address (`SITE_ORIGINS` in `cloudflare/wrangler.toml` allows it).

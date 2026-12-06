@@ -1,4 +1,4 @@
-# Onyx's website and beta sign-up on Cloudflare Pages: https://onyxpodcast.pages.dev
+# Onyx's website and beta sign-up on Cloudflare Pages: https://onyxpod.app
 # scripts/deploy.sh copies the site (the repo's top folder) into dist/ and deploys it with functions/.
 # Secrets (set by deploy.sh, kept in the gitignored .prod.vars, never in this file):
 #   ADMIN_TOKEN  what scripts/admin.ts sends

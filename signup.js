@@ -3,7 +3,7 @@
   const form = document.getElementById("signup-form");
   if (!form) return;
   // The site is served from Cloudflare (same origin) and from GitHub Pages (which can't run code).
-  const ENDPOINT = location.hostname.endsWith("github.io") ? "https://onyxpodcast.pages.dev/api/signup" : "api/signup";
+  const ENDPOINT = location.hostname.endsWith("github.io") ? "https://onyxpod.app/api/signup" : "api/signup";
   const $ = (id) => document.getElementById(id);
   const msg = $("msg");
 
