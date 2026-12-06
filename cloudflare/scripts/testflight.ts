@@ -5,7 +5,7 @@
  * Reads the Onyx app's Config/AppStoreConnect.env (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH), the same key
  * its scripts/testflight.sh uses. Set ONYX_ASC_ENV to point somewhere else (default: ../../../onyx/Config/AppStoreConnect.env,
  * the onyx folder next to this repo). ONYX_TESTFLIGHT_GROUP picks the group (default "Testers", the external beta group since 2026-12-05;
- * "Beta 1" holds the first few testers). ONYX_TESTFLIGHT_LIMIT caps the group (default 100).
+ * "Beta 1" holds the first few testers). ONYX_TESTFLIGHT_LIMIT caps the group (default 50).
  */
 import { createPrivateKey, sign } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -74,7 +74,7 @@ export async function group(name = process.env.ONYX_TESTFLIGHT_GROUP || "Testers
  */
 export async function invite(email: string, name?: string): Promise<string> {
   const g = await group();
-  const limit = Number(process.env.ONYX_TESTFLIGHT_LIMIT || 100);
+  const limit = Number(process.env.ONYX_TESTFLIGHT_LIMIT || 50);
   const members = await api("GET", `/betaGroups/${g.id}/betaTesters?limit=200&fields[betaTesters]=email`);
   if (members.status !== 200) fail("counting the group's testers", members);
   const emails = members.data.data.map((x: any) => String(x.attributes?.email ?? "").toLowerCase());
