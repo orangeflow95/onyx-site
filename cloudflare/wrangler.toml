@@ -8,8 +8,8 @@ pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Pages that may post the sign-up form from another origin (the GitHub Pages copy of the site).
-SITE_ORIGINS = "https://orangeflow95.github.io"
+# Pages that may post the sign-up form from another origin: the Kept Gems family site (its combined sign-up, incl. its preview) and the GitHub Pages copy of this site.
+SITE_ORIGINS = "https://orangeflow95.github.io,https://keptgems.app,https://www.keptgems.app,https://keptgems.pages.dev,https://preview.keptgems.pages.dev"
 
 [[kv_namespaces]]
 binding = "KV"

@@ -6,6 +6,8 @@ The website for Onyx, the podcast player built around clips.
 - **Also:** https://orangeflow95.github.io/onyx-site/ (GitHub Pages, from this repo's top folder). App Store Connect's
   privacy, support and marketing links point here, so `privacy.html` and `support.html` keep these names. The sign-up
   form on this copy posts to the Cloudflare address (`SITE_ORIGINS` in `cloudflare/wrangler.toml` allows it).
+- **Kept Gems** (https://keptgems.app) has one sign-up form for Onyx, Beryl and Jade that posts to this site's
+  `/api/signup` too; its origins are in `SITE_ORIGINS` as well.
 
 Plain HTML, CSS and JavaScript. No web fonts, cookies, analytics or trackers. Links are relative so both copies work.
 
@@ -42,3 +44,5 @@ npm run admin -- testflight-status    # builds testers can install
 ```
 
 TestFlight steps use the App Store Connect key from `../onyx/Config/AppStoreConnect.env` on this Mac only.
+
+**Automatic invites (2026-12-09, the user's choice):** the Mac mini invites every sign-up within about 5 minutes, up to 50 testers in the group (`../gem-feedback/mini/beta_invites.py`, README there). The admin commands still work by hand. If `deploy.sh` makes a new ADMIN_TOKEN, update it in the mini's `~/.gem-feedback/invites.env`.

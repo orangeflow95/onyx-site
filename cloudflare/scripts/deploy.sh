@@ -31,6 +31,9 @@ $W pages secret bulk .prod.vars --project-name $PROJECT >/dev/null
 # The site: the repo's top folder, minus this folder and anything that isn't the website.
 rm -rf dist && mkdir dist
 rsync -a --exclude cloudflare --exclude '.*' --exclude README.md --exclude CLAUDE.md "$SITE/" dist/
+# A version on the CSS/JS links, so browsers never mix a new page with an old cached stylesheet (2026-12-06).
+V=$(date +%Y%m%d%H%M%S)
+sed -i '' -E "s/(href|src)=\"([A-Za-z0-9_-]+\.(css|js))\"/\1=\"\2?v=$V\"/g" dist/*.html
 $W pages deploy dist --project-name $PROJECT --branch main --commit-dirty=true
 
 echo
