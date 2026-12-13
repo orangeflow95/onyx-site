@@ -45,4 +45,4 @@ npm run admin -- testflight-status    # builds testers can install
 
 TestFlight steps use the App Store Connect key from `../onyx/Config/AppStoreConnect.env` on this Mac only.
 
-**Automatic invites (2026-12-09, the user's choice):** the Mac mini invites every sign-up within about 5 minutes, up to 50 testers in the group (`../gem-feedback/mini/beta_invites.py`, README there). The admin commands still work by hand. If `deploy.sh` makes a new ADMIN_TOKEN, update it in the mini's `~/.gem-feedback/invites.env`.
+**Automatic invites (2026-12-09, the user's choice):** the Mac mini invites every sign-up within about 15 minutes, up to 50 testers in the group (`../gem-feedback/mini/beta_invites.py`, README there). The admin commands still work by hand. If `deploy.sh` makes a new ADMIN_TOKEN, update it in the mini's `~/.gem-feedback/invites.env`.
